@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hellllllllll yeaaaaaah</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid;
+    place-items: center;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(125deg, #ff006e, #fb5607, #ffbe0b, #8338ec, #3a86ff, #ff006e);
+    background-size: 600% 600%;
+    animation: shift 18s ease infinite;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+  @keyframes shift {
+    0%   { background-position:   0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position:   0% 50%; }
+  }
+  h1 {
+    margin: 0;
+    padding: 0 4vw;
+    font-size: clamp(2.2rem, 9vw, 9rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: white;
+    text-shadow:
+      0 0 18px rgba(255,255,255,0.45),
+      0 6px 0 rgba(0,0,0,0.18),
+      0 18px 60px rgba(0,0,0,0.35);
+    text-align: center;
+    line-height: 0.95;
+    user-select: none;
+    animation: bob 3.2s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50%      { transform: translateY(-14px) rotate(1deg); }
+  }
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.6rem;
+    user-select: none;
+    animation: rise 1.6s ease-out forwards;
+  }
+  @keyframes rise {
+    0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translate(-50%, -160%) scale(1.4) rotate(40deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <h1>hellllllllll<br>yeaaaaaah</h1>
+<script>
+  const emojis = ['✨','🔥','💥','🤘','🌈','⚡️','💫','🎉'];
+  function sparkle(x, y) {
+    const s = document.createElement('span');
+    s.className = 'sparkle';
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.left = x + 'px';
+    s.style.top  = y + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1600);
+  }
+  addEventListener('pointermove', e => { if (Math.random() < 0.4) sparkle(e.clientX, e.clientY); });
+  addEventListener('click',       e => { for (let i = 0; i < 12; i++) sparkle(e.clientX + (Math.random()-0.5)*80, e.clientY + (Math.random()-0.5)*80); });
+</script>
+</body>
+</html>
